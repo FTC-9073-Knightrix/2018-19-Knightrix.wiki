@@ -15,11 +15,51 @@ The first step to creating the Hardware Map is to open up Android Studio. On the
 Android Studio should automatically have created the class identifier, and added the class to the package.
 What you need to now do is append `extends OpMode` to the identifier like this:
 
-> public abstract class HardwareMap extends OpMode {
+```java
+public abstract class HardwareMap extends OpMode {
+```
 
-By extending a program, the HardwareMap now adopts the custom things defined in the file `OpMode.java` that was made for the FTC program by FIRST, and which we need to be able to create our own programs. Doing this should also give an error about how the OpMode program isn't in the package. This can easily be resolved by clicking on the underlined part of the code and clicking the keys it tells you to press. With this, `OpMode` should now be imported and the program should be free of errors.
+By extending a program, the HardwareMap now adopts the custom things defined in the file `OpMode.java` that was made for the FTC program by FIRST, and which we need to be able to create our own programs. Doing this should also give an error about how the OpMode program isn't in the package. This can easily be resolved by clicking on the underlined part of the code and clicking the keys it tells you to press. With this, **OpMode** should now be imported and the program should be free of errors.
+
+`HardwareMap.java` should now look like this:
+
+```java
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+public abstract class HardwareMap extends OpMode {
+}
+```
 
 ## 2. Creating the Methods.java programs
+
+### Background Information
+The second stage of our hierarchy is the two `Methods.java` programs. These programs, as further detailed in [the Methods page](https://github.com/FTC-9073-Knightrix/2018-19-Knightrix/wiki/The-Methods), allow us to create blocks of code that we can use repeatedly without a loss of cleanliness in our code or space. By creating two programs, one for Autonomous and the other for TeleOp, we are able to create a way for the programs to run faster and have the development be less confusing for us later in the year when the amount of methods may accumulate. Dividing them up between Autonomous and TeleOp makes them easier for us to distinguish.
+
+### Creating the Autonomous Method program
+First, what we want to do is create folders to divide the Autonomous and TeleOp programs. We are going to leave `HardwareMap.java` out of these folders as we are going to be using it for both the Autonomous and TeleOp, so it doesn't need to go in one or the other but can just stay out of the folders entirely. To create the Autonomous folder, right click on the `org.firstinspires.ftc.teamcode` directory and click **New > Package**. Type in *Autonomous* and press OK. Now right click on the folder. As we did with `HardwareMap.java`, we want to create a new program with **New > Java Class**. Call it `AutoMethods.java`, make sure you enable **Modifiers > Abstract**, click OK, and when it asks to add the file to Git, press **Yes**.
+
+Again, as we did with `HardwareMap.java`, we want to **extend** a program. But this time, we are going to be extending `HardwareMap.java`. To do this, just type in **extends HardwareMap**.
+
+```java
+public class AutoMethods extends HardwareMap {
+```
+
+As HardwareMap is in a different folder, or package, you need to click on the text that is giving the error, or the text **HardwareMap**, and follow the directions to import the program. Make sure you specifically import the program marked as being part of **TeamCode**, as that is the `HardwareMap.java` we just created prior to this.
+
+The program should now look like this:
+
+```java
+package org.firstinspires.ftc.teamcode.Autonomous;
+
+import org.firstinspires.ftc.teamcode.HardwareMap;
+
+public abstract class AutoMethods extends HardwareMap {
+}
+```
+
+If this turned out okay, then you are free to repeat step 2, but for the TeleOp programs. Call the new folder `TeleOp` and within it create the `TeleOpMethods.java` program. Once you finish with that, advance to the next step.
 
 ## 3. Creating the individual programs
 
