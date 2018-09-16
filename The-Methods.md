@@ -1,0 +1,5 @@
+The purpose of the methods is to be able to give the programs higher up in the hierarchy predefined blocks of code that can be used over and over again, letting those programs look cleaner while giving us ways to more efficiently write and use code.
+
+For this year, we will be using two methods programs. The first one will be the _TeleOp Methods_. These will let us create ways for our robot to move and use its attachments that will later get us able to write code easier.
+
+The second method program we will be writing this year is the _Autonomous Methods_ program. This program will let us be able to do the same thing we will do for the TeleOp Methods, but for the Autonomous Methods. The reason we will divide them is not just to keep cleaner code, but to only use the sensors or other I/O devices we need. Using these devices slows us down, so our main goal is to always use the least amount of processing power necessary to get the task done. And with that comes not using devices we don't have a use for in other parts of the program.
