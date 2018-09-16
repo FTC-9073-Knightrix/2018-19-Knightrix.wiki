@@ -83,19 +83,23 @@ The rest of the programs we will be making throughout the rest of the year are g
 ### Creating the packages
 This is something we have already done in the tutorial, so I don't need to go on repeating every detail of it, but I will explain the basic things we will do.
 
-Start off by right clicking the `Autonomous` folder and creating a package called `Master`. This folder is for all programs that we will be using in our final product. While will not be using this folder in this tutorial or for a while, it is best to already have it for the day when we do need to have this package available. After creating the `Master` package, create the `Development` package in `Autonomous` as well. This folder is for us to be able to create programs to test the robot in or to have a stash of all previous programs we created throughout the season but ended up not using by the end of it. This will be beneficial when printing out our process for creating the final programs we will place in the Engineering Notebook because it will be able to properly show our process and how our programs changed from the beginning of the season to the end of it.
+Start off by right clicking the `Autonomous` folder and creating a package called `Master`. This folder is for all programs that we will be using in our final product. While will not be using this folder in this tutorial or for a while, it is best to already have it for the day when we do need to have this package available. After creating the `Master` package, create the `Development` package in `Autonomous` as well. This folder is for us to be able to create programs to test the robot in or to have a stash of all previous programs we created throughout the season but ended up not using by the end of it. This will be beneficial when printing out our process for creating the final programs we will place in the Engineering Notebook because it will be able to properly show our process and how our programs changed from the beginning of the season to the end of it. Repeat this same process with the `TeleOp` package.
 
 ### Creating the test program
-Leave `Master` alone for now as we are going to be creating the test program to use with the test board, and this program will be discontinued as soon as we get all the motors that we need to get working to function properly. Right click on `Development` and click **New > Java Class** as always. Call it `TestBoard.java`, then press **OK**. **_DO NOT MAKE THIS PROGRAM ABSTRACT_**. When prompted with the option to add it to Git, press *Yes* as you always would.
+Leave `Autonomous` and `Master` from `TeleOp` alone for now as we are going to be creating the test program to use with the test board in a program we control ourselves with controllers, and this program will be discontinued as soon as we get all the motors that we need to get working to function properly. Right click on `Development` from within `TeleOp` and click **New > Java Class** as always. Call it `TestBoard.java`, then press **OK**. **_DO NOT MAKE THIS PROGRAM ABSTRACT_**. When prompted with the option to add it to Git, press *Yes* as you always would.
 
-The first thing we want to do is type into the class declaration `extends TeleOpMethods`. This will give the same error we have always encountered, so just click on it and follow the instructions to fix it and import `TeleOpMethods.java` into the program.
+The first thing we want to do is type into the class declaration `extends TeleOpMethods`. This will give the same error we have always encountered, so just click on it and follow the instructions to fix it and import `TeleOpMethods.java` into the program. On top of this, as this program is one that is going to be runnable from the phones, we need to add a line that states that the program is in fact meant to be run by typing in `@TeleOp(name = "Test Board", group = "Development")` before the class declaration. With these arguments, when choosing the program to run from the phone, the program should be in its own group (Development) and will display as **Test Board**. You will see Android Studio import the dependency automatically.
 
 The program should now look like this:
 
 ```java
 package org.firstinspires.ftc.teamcode.Autonomous.Development;
 
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
 import org.firstinspires.ftc.teamcode.TeleOp.TeleOpMethods;
+
+@TeleOp(name = "Test Board", group = "Development")
 
 public class TestBoard extends TeleOpMethods {
 
