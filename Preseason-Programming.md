@@ -21,6 +21,8 @@ public abstract class HardwareMap extends OpMode {
 
 By extending a program, the HardwareMap now adopts the custom things defined in the file `OpMode.java` that was made for the FTC program by FIRST, and which we need to be able to create our own programs. Doing this should also give an error about how the OpMode program isn't in the package. This can easily be resolved by clicking on the underlined part of the code and clicking the keys it tells you to press. With this, **OpMode** should now be imported and the program should be free of errors.
 
+You now only have one more thing left to do. When creating future programs, because they are relying on `HardwareMap.java` as their base, need something called the `init()` and `init_loop()` methods. These are methods requested by the `OpMode.java` program we extended to be able to run the programs we create properly on the phones. We will go more into these later, but for now, import them by typing in `public void init()` and `public void init_loop()` into the actual body of the program (check this next block of code if you have difficulty...)
+
 `HardwareMap.java` should now look like this:
 
 ```java
@@ -29,6 +31,13 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 public abstract class HardwareMap extends OpMode {
+     public void init() {
+
+     }
+
+     public void init_loop() {
+
+     }
 }
 ```
 
@@ -56,6 +65,7 @@ package org.firstinspires.ftc.teamcode.Autonomous;
 import org.firstinspires.ftc.teamcode.HardwareMap;
 
 public abstract class AutoMethods extends HardwareMap {
+
 }
 ```
 
@@ -63,4 +73,50 @@ If this turned out okay, then you are free to repeat step 2, but for the TeleOp 
 
 ## 3. Creating the individual programs
 
-## 4. Applying 
+### Background Information
+The rest of the programs we will be making throughout the rest of the year are going to align closely to the programs we are about to create here. There are a few differences between the lower and higher programs in the program hierarchy. Some of those include:
+
+- These programs do not have the **Abstract** modifier. The reason for this is that the **Abstract** modifier lets the higher up programs rely on them, and as these programs we are going to create are already the highest program in the hierarchy, there is no reason for us to have to make them like that.
+- These programs will have a special identifier above the class identifier that will make the program available as an option to choose when selecting the programs to run on the screen of the Driver Station phone.
+- These programs will be placed within either the **Master** or **Development** packages we will create in a moment depending on their purpose. This helps us keep organized and prevents the mixing of programs that may be started from scratch halfway through the season with the same name and purpose but are either the older or newer versions.
+
+### Creating the packages
+This is something we have already done in the tutorial, so I don't need to go on repeating every detail of it, but I will explain the basic things we will do.
+
+Start off by right clicking the `Autonomous` folder and creating a package called `Master`. This folder is for all programs that we will be using in our final product. While will not be using this folder in this tutorial or for a while, it is best to already have it for the day when we do need to have this package available. After creating the `Master` package, create the `Development` package in `Autonomous` as well. This folder is for us to be able to create programs to test the robot in or to have a stash of all previous programs we created throughout the season but ended up not using by the end of it. This will be beneficial when printing out our process for creating the final programs we will place in the Engineering Notebook because it will be able to properly show our process and how our programs changed from the beginning of the season to the end of it.
+
+### Creating the test program
+Leave `Master` alone for now as we are going to be creating the test program to use with the test board, and this program will be discontinued as soon as we get all the motors that we need to get working to function properly. Right click on `Development` and click **New > Java Class** as always. Call it `TestBoard.java`, then press **OK**. **_DO NOT MAKE THIS PROGRAM ABSTRACT_**. When prompted with the option to add it to Git, press *Yes* as you always would.
+
+The first thing we want to do is type into the class identifier `extends TeleOpMethods`. This will give the same error we have always encountered, so just click on it and follow the instructions to fix it and import `TeleOpMethods.java` into the program.
+
+The program should now look like this:
+
+```java
+package org.firstinspires.ftc.teamcode.Autonomous.Development;
+
+import org.firstinspires.ftc.teamcode.TeleOp.TeleOpMethods;
+
+public class TestBoard extends TeleOpMethods {
+
+}
+```
+
+You will notice that the entire line will now give an error that states `Class 'TestBoard must either be declared abstract or implement abstract method 'loop()' in 'OpMode'`. This is normal. What this is saying is that, because we did not set the program as abstract, it needs the methods that are used by the FTC programs on the phones to actually run your code properly. To fix this problem, you need to add `public void loop()` to the body of your program, like we did with `init()` and `init_loop()` in the `HardwareMap.java` program.
+
+With that last addition, your program should be free of errors, and look like this:
+
+```java
+package org.firstinspires.ftc.teamcode.Autonomous.Development;
+
+import org.firstinspires.ftc.teamcode.TeleOp.TeleOpMethods;
+
+public class TestBoard extends TeleOpMethods {
+     public void loop() {
+
+     }
+}
+```
+
+## 4. Making changes
+## 5. Running
