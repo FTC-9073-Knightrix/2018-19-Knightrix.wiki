@@ -113,7 +113,11 @@ With that last addition, your program should be free of errors, and look like th
 ```java
 package org.firstinspires.ftc.teamcode.Autonomous.Development;
 
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
 import org.firstinspires.ftc.teamcode.TeleOp.TeleOpMethods;
+
+@TeleOp(name = "Test Board", group = "Development")
 
 public class TestBoard extends TeleOpMethods {
      public void loop() {
