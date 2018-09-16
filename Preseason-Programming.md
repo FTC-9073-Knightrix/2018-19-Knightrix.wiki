@@ -12,8 +12,8 @@ The first program you want to make is the [Hardware Map](https://github.com/FTC-
 ### Creating the Hardware Map
 The first step to creating the Hardware Map is to open up Android Studio. On the left pane, after clicking **1: Project**, make sure the drop down menu above the folders displayed is marked as **Android**. With this, Go to the folder `TeamCode > java > org.firstinspires.ftc.teamcode` and create the program `HardwareMap.java` through **New > Java Class** if it has not been created yet. In the dialog box that pops up, under **Modifiers** make sure **Abstract** is clicked, not **None**. Once you click **OK**, the new program should appear. Open it up by double-clicking it on the left panel if it did not open up automatically, and it prompted to add to git, accept. This lets the program be backed up to GitHub and lets the rest of the team be able to contribute to the program.
 
-Android Studio should automatically have created the class identifier, and added the class to the package.
-What you need to now do is append `extends OpMode` to the identifier like this:
+Android Studio should automatically have created the class declaration, and added the class to the package.
+What you need to now do is append `extends OpMode` to the declaration like this:
 
 ```java
 public abstract class HardwareMap extends OpMode {
@@ -77,7 +77,7 @@ If this turned out okay, then you are free to repeat step 2, but for the TeleOp 
 The rest of the programs we will be making throughout the rest of the year are going to align closely to the programs we are about to create here. There are a few differences between the lower and higher programs in the program hierarchy. Some of those include:
 
 - These programs do not have the **Abstract** modifier. The reason for this is that the **Abstract** modifier lets the higher up programs rely on them, and as these programs we are going to create are already the highest program in the hierarchy, there is no reason for us to have to make them like that.
-- These programs will have a special identifier above the class identifier that will make the program available as an option to choose when selecting the programs to run on the screen of the Driver Station phone.
+- These programs will have a special identifier above the class declaration that will make the program available as an option to choose when selecting the programs to run on the screen of the Driver Station phone.
 - These programs will be placed within either the **Master** or **Development** packages we will create in a moment depending on their purpose. This helps us keep organized and prevents the mixing of programs that may be started from scratch halfway through the season with the same name and purpose but are either the older or newer versions.
 
 ### Creating the packages
@@ -88,7 +88,7 @@ Start off by right clicking the `Autonomous` folder and creating a package calle
 ### Creating the test program
 Leave `Master` alone for now as we are going to be creating the test program to use with the test board, and this program will be discontinued as soon as we get all the motors that we need to get working to function properly. Right click on `Development` and click **New > Java Class** as always. Call it `TestBoard.java`, then press **OK**. **_DO NOT MAKE THIS PROGRAM ABSTRACT_**. When prompted with the option to add it to Git, press *Yes* as you always would.
 
-The first thing we want to do is type into the class identifier `extends TeleOpMethods`. This will give the same error we have always encountered, so just click on it and follow the instructions to fix it and import `TeleOpMethods.java` into the program.
+The first thing we want to do is type into the class declaration `extends TeleOpMethods`. This will give the same error we have always encountered, so just click on it and follow the instructions to fix it and import `TeleOpMethods.java` into the program.
 
 The program should now look like this:
 
@@ -119,4 +119,44 @@ public class TestBoard extends TeleOpMethods {
 ```
 
 ## 4. Making changes
+Now, with the basic structure of the programs ready, we are able to start working on incorporating these programs in with the real life test board. The test board should be installed already, just a couple motors attached to the REV Robotics hubs. For this tutorial, we are going to test the program with two motors.
+
+First off, go back to the `HardwareMap.java` program. This is where we are going to define everything, including these motors we will create now. Within the body, but before the `init()` declaration, we want to create two `DcMotor` objects. Java is an object-oriented programming language, so you will see this happen with all motors, sensors, and any other devices we use. Make sure to set these motors as `public`. The reason for this is that the motors need to be able to be accessed by other programs in other packages, and that is the only way for them to have that happen. You will see Android Studio import the **DcMotor** import for you.
+
+Start by creating the `leftMotor` and `rightMotor` objects like this:
+
+```java
+public abstract class HardwareMap extends OpMode {
+     //Motors
+     public DcMotor leftMotor;
+     public DcMotor rightMotor;
+```
+
+Now we need to initialize the motors. To do this, we have to go into the `init()` method and make the motors recognizable by the Robot Controller phone. Without this, the motors would technically be in the program but would not show up as motors by the phones because they had never been initialized. Additionally, we want to set the direction of the motors as a good habit to have.
+
+The way we initialize is like so:
+
+```java
+public void init() {
+          leftMotor = hardwareMap.dcMotor.get("Left Motor");
+          rightMotor = hardwareMap.dcMotor.get("Right Motor");
+
+          leftMotor.setDirection(DcMotor.Direction.FORWARD);
+          rightMotor.setDirection(DcMotor.Direction.FORWARD);
+     }
+```
+
+You will notice that the second and third lines are the initializers, while the other two are the program setting the motors' directions. Now, when it comes time for running the program on the phones, the motors will show up as **Left Motor** and **Right Motor**.
+
+Once these motors are initialized, we can go to the `TestBoard.java` program and make them move. Open up `TestBoard.java` and make your `loop()` method look a little like this:
+
+```java
+public void loop() {
+     leftMotor.setPower(gamepad1.left_stick_y);
+     rightMotor.setPower(gamepad1.right_stick_y);
+}
+```
+
+What we just did there is that we set the powers of both motors to the intensity of the joysticks. If the joysticks were to go further forward, the motors would go faster in that direction. So now if we were to run it, the motors would move in a sort of tank mode with each joystick controlling one motor. While this most likely may not be what we make by the end of the season on our final robot, it is a good example for when you are trying to test the motors on the test board as it is an easy test to create.
+
 ## 5. Running
