@@ -168,3 +168,12 @@ public void loop() {
 What we just did there is that we set the powers of both motors to the intensity of the joysticks. If the joysticks were to go further forward, the motors would go faster in that direction. So now if we were to run it, the motors would move in a sort of tank mode with each joystick controlling one motor. While this most likely may not be what we make by the end of the season on our final robot, it is a good example for when you are trying to test the motors on the test board as it is an easy test to create.
 
 ## 5. Running
+To run the program, click the **Run** button (shaped like a play button) on the top right of the screen. When you click it, a pop up will appear that will list all connected devices. You should plug in the phone, and your phone will appear on the screen. Click it, then click **OK** on the screen to download your program onto the phone.
+
+It should open the program on the phone. Connect the phone to the robot and restart the program. When it opens, click the three dots and click **Configure Robot**. On the top left, click **New** and on the top right click **Scan**. This should scan for all of the connected devices.
+
+The first thing you should see is the device **Expansion Hub Portal 1**. Click on it, and click on **Expansion Hub 2**. Within that, click **Motors**. You should see a list of ports with drop down menus labeled **Nothing** next to them. For port 0 and 1, make sure that is where the motors are plugged into on the physical hubs, and under the drop down menus, put the respective motor for both. In the labels, label port 0 *Left Motor* and port 1 as *Right Motor*. Click done until you see the menu where you scanned for devices, and instead this time click **Save**. Name the configuration as *Test Board*.
+
+In the configuration screen, click **Activate** under *Test Board*, and click the back button. It should restart the robot, and be ready to run.
+
+Connect your gamepad, click **Start+A** on it, and run the program from the other phone. Have fun 😃 
