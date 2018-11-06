@@ -16,3 +16,6 @@ The challenge remains on how to translate this information into a cartesian (XY)
 Applying a HUE filter to an image to determine the biggest object, and then identifying the center of that object in relation to the center of the image captured. Knowing the location of our camera, we can identify where the object is in relation to our robot and we can navigate to it.
 
 This is the sample code we created in the past team meeting on October 2018. [Github Link](https://github.com/FTC-9073-Knightrix/2018-19-Knightrix/commit/1cd89b80c52d78d23870b659beb807dc50afb2d7)
+
+## TensorFlow navigation
+TensorFlow is a project that helps make machine learning more accessible. In FTC, we can use it with the camera to determine if the camera is seeing the cubes or balls. With this, we can determine if the cube is on the left, center, or right of the three minerals as needed for the Relic Recovery autonomous program. Because TensorFlow uses machine learning instead of hue filters, we are able to more accurately determine what the block looks like and base the detection on a previous knowledge of what the minerals look like rather than on a specific color, which can lead to incorrect detection of objects with similar colors.
